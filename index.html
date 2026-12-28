@@ -1,182 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NevaMind helps university students balance studying, breaks, and friendships.">
-  <title>NevaMind — Find your balance</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6ed"><meta name="description" content="NevaMind — a gentle space to balance studying, well-being and friendships.">
+  <title>NevaMind — Your daily balance</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#dashboard" aria-label="NevaMind dashboard">
-        <span class="brand-mark">n</span><span>NEVAMIND</span>
-      </a>
-
-      <nav class="main-nav" aria-label="Main navigation">
-        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">◉</span>Dashboard</button>
-        <button class="nav-item" data-view="tasks"><span class="nav-icon">▤</span>My tasks</button>
-        <button class="nav-item" data-view="progress"><span class="nav-icon">◷</span>My progress</button>
-        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+      <a class="wordmark" href="#dashboard" aria-label="NevaMind dashboard">NEVAMIND</a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">◉</span>Dashboard</button>
+        <button class="nav-link" data-view="tasks"><span class="nav-icon">▤</span>My tasks</button>
+        <button class="nav-link" data-view="progress"><span class="nav-icon">◷</span>My progress</button>
+        <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
       </nav>
-
-      <div class="sidebar-reminder">
-        <p class="reminder-title">A gentle reminder</p>
-        <p>You do not have to do everything today. Small steps count.</p>
-      </div>
-      <div class="sidebar-bottom">
-        <span class="online-dot"></span>
-        Your little space
-      </div>
+      <div class="sidebar-reminder"><strong>A gentle reminder</strong><p>You do not have to do everything today. Small steps count.</p><span class="reminder-sparkle">✳</span></div>
+      <div class="sidebar-footer">A little balance goes a long way.</div>
     </aside>
 
     <main class="main-content">
-      <header class="topbar">
-        <div class="mobile-brand"><span class="brand-mark">n</span> NEVAMIND</div>
-        <div class="topbar-spacer"></div>
-        <button class="profile-button" aria-label="Profile">N</button>
-      </header>
+      <header class="topbar"><div><p class="date-label" id="today-label">MONDAY, 28 DECEMBER</p><h1 id="greeting">Good afternoon!</h1></div><button class="avatar" id="avatar-button" aria-label="Open settings">N</button></header>
 
-      <!-- DASHBOARD -->
-      <section class="view active" id="view-dashboard" aria-labelledby="dashboard-title">
-        <div class="page-heading">
-          <p class="date-label" id="today-label">YOUR PERSONAL SPACE</p>
-          <h1 id="dashboard-title">Good afternoon!</h1>
-          <p class="page-subtitle">A little progress is still progress. Make today count at your own pace.</p>
+      <section class="view active" id="view-dashboard">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">AURA</span><strong id="aura-value">0</strong><span class="stat-caption">Learning</span></article>
+          <article class="stat-card"><span class="stat-label">ENERGY</span><strong id="energy-value">0</strong><span class="stat-caption">Well-being</span></article>
+          <article class="stat-card"><span class="stat-label">RELATIONSHIPS</span><strong id="relationship-value">0</strong><span class="stat-caption">Connection</span></article>
         </div>
-
-        <div class="stats-grid">
-          <article class="stat-card">
-            <div class="stat-top"><span>AURA</span><span class="stat-icon aura-icon">✦</span></div>
-            <strong id="aura-value">0</strong><small>Learning</small>
-          </article>
-          <article class="stat-card">
-            <div class="stat-top"><span>ENERGY</span><span class="stat-icon energy-icon">☼</span></div>
-            <strong id="energy-value">50</strong><small>Well-being</small>
-          </article>
-          <article class="stat-card">
-            <div class="stat-top"><span>RELATIONSHIPS</span><span class="stat-icon relationship-icon">♡</span></div>
-            <strong id="relationship-value">0</strong><small>Connection</small>
-          </article>
-        </div>
-
-        <div class="dashboard-layout">
-          <section class="task-overview">
-            <div class="section-title-row">
-              <div><h2>Your tasks</h2><p>A little progress is still progress.</p></div>
-              <button class="subtle-button" data-go="tasks">View all <span>→</span></button>
-            </div>
-            <div class="task-list compact-list" id="dashboard-task-list"></div>
+        <div class="dashboard-grid">
+          <section class="tasks-panel">
+            <div class="section-heading"><div><h2>Your tasks</h2><p>A little progress is still progress.</p></div><button class="text-action" id="add-task-top">+ Add task</button></div>
+            <div class="task-list" id="dashboard-task-list"></div>
+            <div class="empty-state hidden" id="dashboard-empty"><span>✦</span><strong>Nothing on your list yet.</strong><p>Add a small task to get started.</p><button class="primary-button" id="empty-add">Add your first task</button></div>
           </section>
-
           <aside class="bobber-card">
             <p class="bobber-kicker">A MESSAGE FROM BOBBER</p>
-            <div class="bobber-face" aria-label="Bobber mascot">
-              <span class="bobber-eye eye-left"></span><span class="bobber-eye eye-right"></span>
-              <span class="bobber-smile"></span>
-              <span class="bobber-blush blush-left"></span><span class="bobber-blush blush-right"></span>
-            </div>
-            <h2 id="bobber-message-title">You have been<br>working hard!</h2>
-            <p id="bobber-message">A short break can help you recharge. How about stepping outside or listening to a favourite song?</p>
-            <button class="bobber-action" id="break-button">Suggest a break <span>↗</span></button>
+            <div class="bobber-face" aria-hidden="true"><div class="glasses"><i>★</i><i>★</i></div><div class="face-eyes"><i></i><i></i></div><div class="face-mouth"></div><span class="blush blush-left"></span><span class="blush blush-right"></span></div>
+            <h2 id="bobber-title">You have been<br>working hard!</h2><p id="bobber-message">A short break can help you recharge. How about stepping outside or listening to a favourite song?</p>
+            <div class="bobber-rule"></div><button class="bobber-action" id="break-open">Take a little break <span>↗</span></button>
           </aside>
         </div>
+        <div class="study-strip"><div><span class="study-icon">◷</span><span><strong>Study session</strong><small id="timer-subtitle">A little focus goes a long way.</small></span></div><div class="timer-controls"><strong id="timer-display">00:00</strong><button class="small-button" id="timer-toggle">Start studying</button><button class="quiet-button" id="timer-reset">Reset</button></div></div>
       </section>
 
-      <!-- TASKS -->
-      <section class="view" id="view-tasks" aria-labelledby="tasks-title">
-        <div class="page-heading">
-          <p class="date-label">YOUR EVERYDAY MOMENTS</p>
-          <div class="heading-with-action">
-            <div><h1 id="tasks-title">My tasks</h1><p class="page-subtitle">Keep track of what matters, one step at a time.</p></div>
-            <button class="primary-button" id="add-task-button">＋ Add a task</button>
-          </div>
-        </div>
-
-        <div class="task-toolbar">
-          <div class="filter-tabs" role="group" aria-label="Filter tasks">
-            <button class="filter-tab active" data-filter="all">All tasks</button>
-            <button class="filter-tab" data-filter="educational">Educational</button>
-            <button class="filter-tab" data-filter="social">Social</button>
-            <button class="filter-tab" data-filter="done">Completed</button>
-          </div>
-          <span class="task-count" id="task-count">3 tasks</span>
-        </div>
-        <div class="task-list full-task-list" id="all-task-list"></div>
-
-        <div class="empty-state" id="empty-state" hidden>
-          <div class="empty-icon">✧</div><h3>No tasks here yet</h3><p>Enjoy the breathing room, or add something you want to get done.</p>
-          <button class="primary-button" id="empty-add-button">＋ Add a task</button>
-        </div>
-
-        <div class="modal-backdrop" id="task-modal" hidden>
-          <form class="task-modal" id="task-form">
-            <div class="modal-heading"><div><p class="date-label">A SMALL STEP</p><h2>Add a task</h2></div><button type="button" class="close-button" id="close-modal" aria-label="Close">×</button></div>
-            <label for="task-name">What would you like to do?</label>
-            <input id="task-name" name="task-name" maxlength="70" placeholder="e.g. Finish my assignment" required>
-            <label for="task-category">Category</label>
-            <select id="task-category" name="task-category"><option value="educational">Educational</option><option value="social">Social</option></select>
-            <label for="task-when">When?</label>
-            <select id="task-when" name="task-when"><option>Today</option><option>Tomorrow</option><option>This week</option><option>Whenever</option></select>
-            <button class="primary-button modal-submit" type="submit">Add task</button>
-          </form>
-        </div>
+      <section class="view" id="view-tasks">
+        <div class="page-heading"><div><p class="eyebrow">YOUR EVERYDAY MOMENTS</p><h2>My tasks</h2><p>Make room for what matters, one step at a time.</p></div><button class="primary-button" id="add-task-page">+ Add a task</button></div>
+        <div class="filter-row"><button class="filter-chip selected" data-filter="all">All tasks</button><button class="filter-chip" data-filter="educational">Educational</button><button class="filter-chip" data-filter="social">Social</button><button class="filter-chip" data-filter="done">Completed</button></div>
+        <div class="task-list full-task-list" id="all-task-list"></div><div class="empty-state hidden" id="tasks-empty"><span>♡</span><strong>No tasks here just yet.</strong><p>Add something small whenever you're ready.</p></div>
       </section>
 
-      <!-- PROGRESS -->
-      <section class="view" id="view-progress" aria-labelledby="progress-title">
-        <div class="page-heading">
-          <p class="date-label">LOOK HOW FAR YOU'VE COME</p>
-          <h1 id="progress-title">My progress</h1>
-          <p class="page-subtitle">Every little action is part of a bigger picture.</p>
+      <section class="view" id="view-progress">
+        <div class="page-heading"><div><p class="eyebrow">YOUR JOURNEY</p><h2>My progress</h2><p>Progress is about balance, not perfection.</p></div></div>
+        <div class="progress-grid">
+          <article class="progress-card"><span class="progress-symbol aura-symbol">✦</span><p>AURA POINTS</p><strong id="progress-aura">0</strong><small>Earned through educational tasks and study time.</small></article>
+          <article class="progress-card"><span class="progress-symbol energy-symbol">☼</span><p>ENERGY</p><strong id="progress-energy">0</strong><small>Earned after completing and confirming a break.</small></article>
+          <article class="progress-card"><span class="progress-symbol relationship-symbol">♡</span><p>RELATIONSHIP POINTS</p><strong id="progress-relationship">0</strong><small>Earned by completing social tasks.</small></article>
         </div>
-        <div class="progress-summary stats-grid">
-          <article class="stat-card"><div class="stat-top"><span>AURA POINTS</span><span class="stat-icon aura-icon">✦</span></div><strong id="progress-aura">0</strong><small>Earned through learning</small></article>
-          <article class="stat-card"><div class="stat-top"><span>ENERGY</span><span class="stat-icon energy-icon">☼</span></div><strong id="progress-energy">50</strong><small>Your current energy</small></article>
-          <article class="stat-card"><div class="stat-top"><span>RELATIONSHIPS</span><span class="stat-icon relationship-icon">♡</span></div><strong id="progress-relationship">0</strong><small>Earned through connection</small></article>
-        </div>
-        <div class="progress-panels">
-          <article class="panel-card">
-            <div class="section-title-row"><div><h2>Your balance</h2><p>A gentle look at your activity.</p></div><span class="panel-badge">YOUR JOURNEY</span></div>
-            <div class="balance-row"><div class="balance-label"><span class="balance-dot dot-aura"></span>Learning</div><strong id="learning-completed">0 completed</strong></div>
-            <div class="progress-track"><span id="learning-bar" class="progress-fill fill-aura"></span></div>
-            <div class="balance-row"><div class="balance-label"><span class="balance-dot dot-social"></span>Connection</div><strong id="social-completed">0 completed</strong></div>
-            <div class="progress-track"><span id="social-bar" class="progress-fill fill-social"></span></div>
-            <div class="balance-row"><div class="balance-label"><span class="balance-dot dot-energy"></span>Energy</div><strong>Take time to recharge</strong></div>
-            <div class="progress-track"><span id="energy-bar" class="progress-fill fill-energy"></span></div>
-          </article>
-          <article class="panel-card encouragement-card">
-            <div class="encouragement-sparkle">✳</div><p class="date-label">A LITTLE REMINDER</p>
-            <h2>Progress isn't<br>always a straight line.</h2>
-            <p>Rest is productive, too. Your well-being matters just as much as your goals.</p>
-          </article>
-        </div>
+        <article class="streak-card"><div class="streak-flame">✳</div><div><p class="eyebrow">SHOWING UP FOR YOURSELF</p><h3><span id="streak-value">0</span> day streak</h3><p>Use NevaMind on consecutive days to build a gentle routine. No pressure to be perfect.</p></div></article>
+        <article class="history-card"><h3>Your recent activity</h3><div id="activity-list" class="activity-list"><p class="muted">Your completed activities will appear here.</p></div></article>
       </section>
 
-      <!-- SETTINGS -->
-      <section class="view" id="view-settings" aria-labelledby="settings-title">
-        <div class="page-heading">
-          <p class="date-label">MAKE THIS SPACE YOURS</p>
-          <h1 id="settings-title">Settings</h1>
-          <p class="page-subtitle">A few little things to make NevaMind feel like yours.</p>
-        </div>
-        <div class="settings-layout">
-          <section class="panel-card settings-card">
-            <p class="settings-eyebrow">PREFERENCES</p>
-            <div class="setting-row"><div><h3>Daily reminders</h3><p>Gentle nudges to check in with yourself.</p></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
-            <div class="setting-row"><div><h3>Bobber messages</h3><p>Show supportive messages and break suggestions.</p></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
-            <div class="setting-row"><div><h3>Sound effects</h3><p>Play small sounds when you complete a task.</p></div><label class="switch"><input type="checkbox"><span></span></label></div>
-          </section>
-          <section class="panel-card profile-card"><div class="profile-avatar">N</div><p class="date-label">YOUR PROFILE</p><h2>Hello, Neda!</h2><p>This is your personal NevaMind space. Take it at your own pace.</p><button class="subtle-button" id="reset-progress">Reset demo progress ↻</button></section>
-        </div>
+      <section class="view" id="view-settings">
+        <div class="page-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Settings</h2><p>A few small preferences for your NevaMind space.</p></div></div>
+        <form class="settings-card" id="settings-form"><label for="user-name">Your name</label><input id="user-name" maxlength="24" placeholder="Your name"><p class="field-help">Used to personalise your welcome message.</p><label for="break-minutes">Break reminder after</label><select id="break-minutes"><option value="25">25 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select><p class="field-help">Bobber will gently suggest a break during a study session. You can always decline.</p><button class="primary-button" type="submit">Save settings</button><p class="save-message" id="settings-message" role="status"></p></form>
+        <button class="reset-link" id="reset-data">Reset all progress and tasks</button>
       </section>
-      <footer class="app-footer">NevaMind <span>·</span> Find your balance, one little step at a time.</footer>
+      <footer class="main-footer"><span>NEVAMIND</span><span>Find your balance, one little step at a time.</span></footer>
     </main>
   </div>
-</body>
-</html>
+
+  <dialog class="modal" id="task-modal"><form method="dialog" id="task-form"><div class="modal-head"><div><p class="eyebrow">A SMALL STEP</p><h2>Add a task</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div><label for="task-title">What would you like to do?</label><input id="task-title" maxlength="70" placeholder="e.g. Finish multimedia project" required><label for="task-category">Choose a category</label><select id="task-category"><option value="educational">Educational</option><option value="social">Social</option></select><label for="task-due">When?</label><select id="task-due"><option value="Today">Today</option><option value="Tomorrow">Tomorrow</option><option value="This week">This week</option><option value="Whenever">Whenever</option></select><button class="primary-button modal-submit" type="submit">Add task</button></form></dialog>
+
+  <dialog class="modal break-modal" id="break-modal"><form method="dialog" id="break-form"><div class="modal-head"><div><p class="eyebrow">A MOMENT FOR YOU</p><h2>Need a break?</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div><p class="modal-copy">You've been focusing for a while. What sounds good?</p><div class="break-options"><label><input type="radio" name="break-choice" value="Take a short walk" checked><span>🚶</span><b>Take a short walk</b></label><label><input type="radio" name="break-choice" value="Listen to music"><span>♫</span><b>Listen to music</b></label><label><input type="radio" name="break-choice" value="Spend time outside"><span>☼</span><b>Spend time outside</b></label></div><label for="custom-break">Or choose your own</label><input id="custom-break" placeholder="Something that helps you recharge"><div class="modal-actions"><button class="quiet-button" id="decline-break" type="button">Not now</button><button class="primary-button" id="accept-break" type="button">I'll take a break</button></div></form></dialog>
+
+  <dialog class="modal confirm-modal" id="confirm-modal"><form method="dialog" id="confirm-form"><div class="modal-head"><div><p class="eyebrow">WELCOME BACK</p><h2>How was your break?</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div><p class="modal-copy" id="break-summary">You took a moment for yourself.</p><p class="reward-line">Complete your break to earn <strong>+10 Energy</strong>.</p><button class="primary-button modal-submit" id="confirm-break" type="button">I completed my break</button></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body></html>

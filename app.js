@@ -27,6 +27,7 @@
   document.querySelectorAll('.nav-link').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));$('avatar-button').addEventListener('click',()=>showView('settings'));
   function openTaskModal(){$('task-modal').showModal();setTimeout(()=>$('task-title').focus(),50)}
   ['add-task-top','add-task-page','empty-add'].forEach(id=>$(id).addEventListener('click',openTaskModal));
+  $('close-task-modal').addEventListener('click',()=>{$('task-modal').close();$('task-form').reset();});
   $('task-form').addEventListener('submit',e=>{e.preventDefault();const title=$('task-title').value.trim();if(!title)return;addTask(title,$('task-category').value,$('task-due').value);$('task-form').reset();$('task-modal').close();});
   document.body.addEventListener('click',e=>{const b=e.target.closest('[data-complete]');if(b)completeTask(b.dataset.complete)});
   document.querySelectorAll('.filter-chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('.filter-chip').forEach(x=>x.classList.toggle('selected',x===b));render()}));
@@ -38,7 +39,8 @@
   $('decline-break').addEventListener('click',()=>{$('break-modal').close();state.breakPending=false;state.breakUsed=true;promptedThisSession=true;save();renderBobber();showToast('No worries. Your points stay the same.')});
   $('accept-break').addEventListener('click',()=>{const custom=$('custom-break').value.trim();const choice=custom||document.querySelector('input[name="break-choice"]:checked').value;state.breakChoice=choice;state.breakPending=false;state.breakUsed=true;save();$('break-modal').close();$('break-summary').textContent=`You chose to: ${choice.toLowerCase()}. When you've finished, confirm your break to receive your Energy Points.`;$('confirm-modal').showModal();});
   $('confirm-break').addEventListener('click',()=>{state.energy+=10;logActivity(`Completed break: ${state.breakChoice} · +10 Energy`,'Today');save();$('confirm-modal').close();render();showToast('Break completed! +10 Energy');});
-  $('settings-form').addEventListener('submit',e=>{e.preventDefault();state.name=$('user-name').value.trim();state.breakMinutes=Number($('break-minutes').value);save();render();$('settings-message').textContent='Your settings have been saved.';});
+  $('settings-form').addEventListener('submit',e=>{e.preventDefault();const minutes=Number($('break-minutes').value);if(!Number.isInteger(minutes)||minutes<1||minutes>240){$('break-minutes').setCustomValidity('Enter a whole number between 1 and 240.');$('break-minutes').reportValidity();return}$('break-minutes').setCustomValidity('');state.name=$('user-name').value.trim();state.breakMinutes=minutes;save();render();$('settings-message').textContent='Your settings have been saved.';});
+  $('break-minutes').addEventListener('input',()=> $('break-minutes').setCustomValidity('')); 
   $('reset-data').addEventListener('click',()=>{if(confirm('Reset all tasks, points and progress? This cannot be undone.')){localStorage.removeItem(KEY);state={...defaults};seconds=0;running=false;clearInterval(timer);$('timer-display').textContent='00:00';$('timer-toggle').textContent='Start studying';render();showToast('Your NevaMind space has been reset.')}});
   updateStreak();render();
 })();

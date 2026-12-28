@@ -37,7 +37,26 @@
           </section>
           <aside class="bobber-card">
             <p class="bobber-kicker">A MESSAGE FROM BOBBER</p>
-            <div class="bobber-face" aria-hidden="true"><div class="glasses"><i>★</i><i>★</i></div><div class="face-eyes"><i></i><i></i></div><div class="face-mouth"></div><span class="blush blush-left"></span><span class="blush blush-right"></span></div>
+            <div class="bobber-face mood-neutral" id="bobber-face" aria-hidden="true">
+              <svg class="bobber-svg" viewBox="0 0 200 200" role="img" aria-label="Bobber mascot">
+                <circle class="bobber-body" cx="100" cy="100" r="96" />
+                <g class="bobber-glasses">
+                  <rect x="16" y="53" width="75" height="42" />
+                  <rect x="109" y="53" width="75" height="42" />
+                  <path class="bobber-star" d="M53.5 61 L58.5 72 L70.5 73 L61.5 81 L64 93 L53.5 86.5 L43 93 L45.5 81 L36.5 73 L48.5 72 Z" />
+                  <path class="bobber-star" d="M146.5 61 L151.5 72 L163.5 73 L154.5 81 L157 93 L146.5 86.5 L136 93 L138.5 81 L129.5 73 L141.5 72 Z" />
+                </g>
+                <g class="bobber-eyes">
+                  <path d="M22 104 Q32 94 43 104" />
+                  <path d="M157 104 Q168 94 178 104" />
+                </g>
+                <g class="bobber-cheeks"><path d="M24 111 Q34 106 43 111"/><path d="M157 111 Q166 106 176 111"/></g>
+                <path class="bobber-mouth mouth-neutral" d="M84 108 Q100 122 116 108" />
+                <path class="bobber-mouth mouth-happy" d="M82 106 Q100 130 118 106" />
+                <path class="bobber-mouth mouth-sad" d="M83 119 Q100 103 117 119" />
+                <path class="bobber-mouth mouth-excited" d="M86 106 Q100 128 114 106" />
+              </svg>
+            </div>
             <h2 id="bobber-title">You have been<br>working hard!</h2><p id="bobber-message">A short break can help you recharge. How about stepping outside or listening to a favourite song?</p>
             <div class="bobber-rule"></div><button class="bobber-action" id="break-open">Take a little break <span>↗</span></button>
           </aside>

@@ -1,10 +1,12 @@
 NevaMind GitHub Pages prototype
 
-Upload the CONTENTS of this folder to the root of your GitHub repository:
+Upload the contents of this folder to the root of your GitHub repository:
 - index.html
 - style.css
 - app.js
 
-The updated app.js decreases Energy by 10 every 25 seconds while the study timer is running. When Energy reaches 20 or below, Bobber prompts the user to take a break. Confirming a completed break adds 10 Energy (up to 100).
+The Bobber mascot is built from simple SVG shapes (not a raster image), matching the supplied reference: pale green round body, cobalt rectangular glasses, green stars and curved facial features. It has subtle floating and blinking animations, and changes expression for low Energy and positive progress.
 
-To publish, open GitHub repository Settings > Pages, choose Deploy from a branch, select main and /(root), then save.
+The prototype keeps the existing task, timer, Energy, break confirmation, progress, settings and localStorage interactions.
+
+Publish with GitHub Pages: Settings > Pages > Deploy from a branch > main > /(root).

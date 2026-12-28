@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+<rect width="900" height="620" rx="28" fill="#f3f0ff"/><rect x="35" y="30" width="830" height="560" rx="22" fill="#fff"/>
+<text x="75" y="85" font-family="Arial" font-size="30" font-weight="700" fill="#29263d">nevamind</text><text x="75" y="125" font-family="Arial" font-size="16" fill="#858096">Your little space to find balance.</text>
+<rect x="75" y="160" width="750" height="105" rx="16" fill="#eeeaff"/><text x="105" y="205" font-family="Arial" font-size="22" font-weight="700" fill="#4a426a">Your progress today</text><text x="105" y="238" font-family="Arial" font-size="15" fill="#77718e">A little progress is still progress.</text>
+<g font-family="Arial"><rect x="75" y="290" width="225" height="105" rx="14" fill="#f0ebff"/><text x="95" y="330" font-size="17" fill="#7662b8">✦ Aura Points</text><text x="95" y="370" font-size="28" font-weight="700" fill="#302b48">120</text>
+<rect x="337" y="290" width="225" height="105" rx="14" fill="#fff4dd"/><text x="357" y="330" font-size="17" fill="#bd9142">☼ Energy</text><text x="357" y="370" font-size="28" font-weight="700" fill="#302b48">75</text>
+<rect x="599" y="290" width="226" height="105" rx="14" fill="#ffedf1"/><text x="619" y="330" font-size="17" fill="#c77891">♡ Relationships</text><text x="619" y="370" font-size="28" font-weight="700" fill="#302b48">45</text></g>
+<text x="75" y="445" font-family="Arial" font-size="20" font-weight="700" fill="#302b48">Today's tasks</text>
+<rect x="75" y="465" width="750" height="48" rx="10" fill="#faf9fc"/><circle cx="102" cy="489" r="9" fill="#a28cdd"/><text x="125" y="495" font-family="Arial" font-size="15" fill="#4c485c">Finish biology notes</text><text x="760" y="495" font-family="Arial" font-size="13" fill="#8a7ac0">EDUCATION</text>
+<rect x="75" y="525" width="750" height="42" rx="10" fill="#faf9fc"/><circle cx="102" cy="546" r="9" fill="#e69bb1"/><text x="125" y="552" font-family="Arial" font-size="15" fill="#4c485c">Call a friend</text><text x="760" y="552" font-family="Arial" font-size="13" fill="#c47b93">SOCIAL</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+<rect width="900" height="620" rx="28" fill="#fff2ed"/><rect x="35" y="30" width="830" height="560" rx="22" fill="#fff"/>
+<text x="75" y="85" font-family="Arial" font-size="30" font-weight="700" fill="#29263d">A moment for you</text><text x="75" y="125" font-family="Arial" font-size="16" fill="#858096">Bobber thinks it's time for a little break.</text>
+<rect x="75" y="160" width="750" height="365" rx="20" fill="#f1edff"/>
+<ellipse cx="450" cy="440" rx="110" ry="17" fill="#cfc5ef"/><rect x="350" y="245" width="200" height="180" rx="85" fill="#b9a9ee"/><path d="M385 255 Q350 180 410 220 L425 250 M515 255 Q550 180 490 220 L475 250" fill="#a493e0"/>
+<ellipse cx="415" cy="320" rx="8" ry="13" fill="#39334f"/><ellipse cx="485" cy="320" rx="8" ry="13" fill="#39334f"/><path d="M442 350 Q450 360 458 350" stroke="#55476e" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="390" cy="350" rx="17" ry="8" fill="#ed9cae"/><ellipse cx="510" cy="350" rx="17" ry="8" fill="#ed9cae"/>
+<text x="450" y="475" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#554a80">Need a break? What sounds good?</text>
+<rect x="75" y="545" width="220" height="30" rx="15" fill="#eeeaff"/><text x="185" y="565" text-anchor="middle" font-family="Arial" font-size="13" fill="#7562b4">Take a short walk</text>
+<rect x="340" y="545" width="220" height="30" rx="15" fill="#fff1d9"/><text x="450" y="565" text-anchor="middle" font-family="Arial" font-size="13" fill="#b18743">Listen to music</text>
+<rect x="605" y="545" width="220" height="30" rx="15" fill="#ffeaf0"/><text x="715" y="565" text-anchor="middle" font-family="Arial" font-size="13" fill="#bd7890">Go outside</text>
+</svg>

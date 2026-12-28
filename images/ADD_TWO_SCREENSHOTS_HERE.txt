@@ -1,0 +1,1 @@
+The page currently displays screenshot1.svg and screenshot2.svg as concept illustrations. Replace these with real screenshots of your application for the final submission, and update the image paths in index.html if you use different filenames.

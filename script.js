@@ -1,172 +1,59 @@
-const state = {
-  aura: 0,
-  energy: 50,
-  relationships: 0,
-  tasks: [
-    { id: 1, title: "Finish multimedia project", category: "educational", when: "Today", done: false },
-    { id: 2, title: "Meet a friend for coffee", category: "social", when: "Tomorrow", done: false },
-    { id: 3, title: "Read lecture materials", category: "educational", when: "This week", done: false }
-  ],
-  filter: "all",
-  nextId: 4
-};
-
-const icons = { educational: "✎", social: "♡" };
-const labels = { educational: "EDUCATIONAL", social: "SOCIAL" };
-
-function showView(name) {
-  document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === `view-${name}`));
-  document.querySelectorAll(".nav-item").forEach(button => button.classList.toggle("active", button.dataset.view === name));
-  window.scrollTo({ top: 0, behavior: "instant" });
-  if (name === "tasks") renderTasks();
-  if (name === "progress") renderProgress();
-}
-
-document.querySelectorAll(".nav-item").forEach(button => {
-  button.addEventListener("click", () => showView(button.dataset.view));
-});
-document.querySelectorAll("[data-go]").forEach(button => {
-  button.addEventListener("click", () => showView(button.dataset.go));
-});
-
-function renderStats() {
-  document.getElementById("aura-value").textContent = state.aura;
-  document.getElementById("energy-value").textContent = state.energy;
-  document.getElementById("relationship-value").textContent = state.relationships;
-  document.getElementById("progress-aura").textContent = state.aura;
-  document.getElementById("progress-energy").textContent = state.energy;
-  document.getElementById("progress-relationship").textContent = state.relationships;
-}
-
-function taskMarkup(task, full = false) {
-  const status = task.done ? "Completed" : (task.when === "Today" ? "In progress" : "Planned");
-  return `<article class="task-row">
-    <span class="task-symbol ${task.category}">${icons[task.category]}</span>
-    <div class="task-info"><h3>${escapeHTML(task.title)}</h3><p>${labels[task.category]} · ${escapeHTML(task.when)}</p></div>
-    ${full ? `<div class="task-actions"><button class="task-status ${task.done ? "done" : ""}" data-complete="${task.id}">${status}</button><button class="delete-task" data-delete="${task.id}" aria-label="Delete task">×</button></div>` : `<button class="task-status ${task.done ? "done" : ""}" data-complete="${task.id}">${status}</button>`}
-  </article>`;
-}
-
-function renderDashboard() {
-  const list = document.getElementById("dashboard-task-list");
-  list.innerHTML = state.tasks.slice(0, 3).map(task => taskMarkup(task)).join("");
-  list.querySelectorAll("[data-complete]").forEach(button => button.addEventListener("click", () => toggleTask(Number(button.dataset.complete))));
-  renderStats();
-}
-
-function renderTasks() {
-  const filtered = state.tasks.filter(task => {
-    if (state.filter === "all") return true;
-    if (state.filter === "done") return task.done;
-    return task.category === state.filter;
-  });
-  document.getElementById("all-task-list").innerHTML = filtered.map(task => taskMarkup(task, true)).join("");
-  document.getElementById("task-count").textContent = `${filtered.length} ${filtered.length === 1 ? "task" : "tasks"}`;
-  document.getElementById("empty-state").hidden = filtered.length !== 0;
-  document.getElementById("all-task-list").querySelectorAll("[data-complete]").forEach(button => button.addEventListener("click", () => toggleTask(Number(button.dataset.complete))));
-  document.getElementById("all-task-list").querySelectorAll("[data-delete]").forEach(button => button.addEventListener("click", () => {
-    state.tasks = state.tasks.filter(task => task.id !== Number(button.dataset.delete));
-    renderTasks();
-    renderDashboard();
-  }));
-}
-
-function toggleTask(id) {
-  const task = state.tasks.find(item => item.id === id);
-  if (!task) return;
-  task.done = !task.done;
-  if (task.done) {
-    if (task.category === "educational") state.aura += 10;
-    else state.relationships += 10;
-  } else {
-    if (task.category === "educational") state.aura = Math.max(0, state.aura - 10);
-    else state.relationships = Math.max(0, state.relationships - 10);
+(() => {
+  const KEY = 'nevamind-dashboard-v1';
+  const defaults = { aura:0, energy:100, energyInitialized:true, relationships:0, tasks:[], name:'', breakMinutes:25, streak:0, lastVisit:null, activity:[], breakUsed:false, breakPending:false, breakChoice:'' };
+  let state = load(); let seconds = 0, running = false, timer = null, promptedThisSession = false, toastTimer;
+  const $ = id => document.getElementById(id);
+  function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');const loaded={...defaults,...saved};if(saved.energyInitialized!==true){loaded.energy=100;loaded.energyInitialized=true;}return loaded}catch{return {...defaults}}}
+  function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+  function todayKey(){const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`}
+  function updateStreak(){const today=todayKey();if(state.lastVisit!==today){const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);const y=`${yesterday.getFullYear()}-${yesterday.getMonth()+1}-${yesterday.getDate()}`;state.streak=state.lastVisit===y?state.streak+1:1;state.lastVisit=today;save()}}
+  function dateLabel(){return new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long'}).format(new Date()).toUpperCase()}
+  function greeting(){const h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening'}
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function formatTaskDate(value){
+    if(!value)return 'No date selected';
+    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return value;
+    const [year,month,day]=value.split('-').map(Number);
+    return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'}).format(new Date(year,month-1,day));
   }
-  renderDashboard();
-  renderTasks();
-  renderProgress();
-}
-
-function renderProgress() {
-  renderStats();
-  const educational = state.tasks.filter(task => task.category === "educational" && task.done).length;
-  const social = state.tasks.filter(task => task.category === "social" && task.done).length;
-  document.getElementById("learning-completed").textContent = `${educational} completed`;
-  document.getElementById("social-completed").textContent = `${social} completed`;
-  const total = Math.max(1, state.tasks.length);
-  document.getElementById("learning-bar").style.width = `${Math.min(100, educational / total * 100)}%`;
-  document.getElementById("social-bar").style.width = `${Math.min(100, social / total * 100)}%`;
-  document.getElementById("energy-bar").style.width = `${state.energy}%`;
-}
-
-function escapeHTML(value) {
-  return value.replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char]);
-}
-
-document.querySelectorAll(".filter-tab").forEach(button => {
-  button.addEventListener("click", () => {
-    state.filter = button.dataset.filter;
-    document.querySelectorAll(".filter-tab").forEach(tab => tab.classList.toggle("active", tab === button));
-    renderTasks();
-  });
-});
-
-const modal = document.getElementById("task-modal");
-function openModal() {
-  modal.hidden = false;
-  document.getElementById("task-name").focus();
-}
-function closeModal() {
-  modal.hidden = true;
-  document.getElementById("task-form").reset();
-}
-document.getElementById("add-task-button").addEventListener("click", openModal);
-document.getElementById("empty-add-button").addEventListener("click", openModal);
-document.getElementById("close-modal").addEventListener("click", closeModal);
-modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
-
-document.getElementById("task-form").addEventListener("submit", event => {
-  event.preventDefault();
-  const title = document.getElementById("task-name").value.trim();
-  if (!title) return;
-  state.tasks.push({
-    id: state.nextId++,
-    title,
-    category: document.getElementById("task-category").value,
-    when: document.getElementById("task-when").value,
-    done: false
-  });
-  closeModal();
-  state.filter = "all";
-  document.querySelectorAll(".filter-tab").forEach(tab => tab.classList.toggle("active", tab.dataset.filter === "all"));
-  renderTasks();
-  renderDashboard();
-});
-
-document.getElementById("break-button").addEventListener("click", () => {
-  const suggestions = [
-    ["A little fresh air?", "Step outside for five minutes, stretch your legs, and let your mind breathe."],
-    ["Time for a favourite song?", "Put on a song you love and give yourself a moment away from your tasks."],
-    ["A tiny reset?", "Get a glass of water, relax your shoulders, and take three slow breaths."]
-  ];
-  const current = Number(document.getElementById("break-button").dataset.suggestion || 0);
-  const next = suggestions[current % suggestions.length];
-  document.getElementById("bobber-message-title").textContent = next[0];
-  document.getElementById("bobber-message").textContent = next[1];
-  document.getElementById("break-button").dataset.suggestion = current + 1;
-});
-
-document.getElementById("reset-progress").addEventListener("click", () => {
-  state.aura = 0; state.relationships = 0; state.energy = 50;
-  state.tasks.forEach(task => task.done = false);
-  renderDashboard(); renderTasks(); renderProgress();
-});
-
-const today = new Date();
-document.getElementById("today-label").textContent = today.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }).toUpperCase();
-const hour = today.getHours();
-document.getElementById("dashboard-title").textContent = hour < 12 ? "Good morning!" : hour < 18 ? "Good afternoon!" : "Good evening!";
-
-renderDashboard();
-renderTasks();
-renderProgress();
+  function taskMarkup(task){const done=task.done;const social=task.category==='social';return `<article class="task-card ${done?'completed':''}"><span class="task-icon ${social?'social':''} ${done?'done':''}">${done?'✓':social?'♡':'▧'}</span><div class="task-copy"><strong>${escapeHtml(task.title)}</strong><div class="task-meta">${social?'SOCIAL':'EDUCATIONAL'} · ${escapeHtml(formatTaskDate(task.due))}</div></div>${done?'<span class="task-status done">Completed</span>':`<div class="task-actions"><button class="complete-button" data-complete="${task.id}">Complete</button><span class="task-status">${task.started?'In progress':'Planned'}</span></div>`}</article>`}
+  function render(){ $('today-label').textContent=dateLabel();$('greeting').textContent=`${greeting()}${state.name?' '+escapeHtml(state.name):''}!`;$('avatar-button').textContent=state.name?state.name[0].toUpperCase():'N';$('aura-value').textContent=state.aura;$('energy-value').textContent=state.energy;$('relationship-value').textContent=state.relationships;
+    const pending=state.tasks.filter(t=>!t.done);$('dashboard-task-list').innerHTML=pending.slice(0,5).map(taskMarkup).join('');$('dashboard-empty').classList.toggle('hidden',pending.length>0);$('dashboard-task-list').classList.toggle('hidden',pending.length===0);
+    $('all-task-list').innerHTML=filteredTasks().map(taskMarkup).join('');$('tasks-empty').classList.toggle('hidden',filteredTasks().length>0);
+    $('progress-aura').textContent=state.aura;$('progress-energy').textContent=state.energy;$('progress-relationship').textContent=state.relationships;$('streak-value').textContent=state.streak;
+    $('activity-list').innerHTML=state.activity.length?state.activity.slice(0,8).map(a=>`<div class="activity-item"><span>${escapeHtml(a.text)}</span><small>${escapeHtml(a.date)}</small></div>`).join(''):'<p class="muted">Your completed activities will appear here.</p>';
+    $('user-name').value=state.name;$('break-minutes').value=String(state.breakMinutes);renderBobber();}
+  let filter='all';function filteredTasks(){return state.tasks.filter(t=>filter==='all'||(filter==='done'?t.done:t.category===filter&&!t.done))}
+  function setBobberMood(mood){const face=$('bobber-face');if(!face)return;face.classList.remove('mood-neutral','mood-happy','mood-sad','mood-excited');face.classList.add(`mood-${mood}`);}
+  function renderBobber(){const count=state.tasks.filter(t=>t.done).length;if(state.breakPending){setBobberMood('sad');$('bobber-title').innerHTML='A little time<br>for yourself?';$('bobber-message').textContent='You have been studying for a while. A short break can help you recharge.'}else if(state.energy<=20){setBobberMood('sad');$('bobber-title').innerHTML='Your energy is<br>running low!';$('bobber-message').textContent='You have been studying for a while. A short break can help you recharge.'}else if(count>0){setBobberMood('happy');$('bobber-title').innerHTML='Look at you<br>making progress!';$('bobber-message').textContent='Every little step counts. Keep finding a balance that feels right for you.'}else{setBobberMood('neutral');$('bobber-title').innerHTML='You have been<br>working hard!';$('bobber-message').textContent='A short break can help you recharge. How about stepping outside or listening to a favourite song?'}}
+  function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+  function addTask(title,category,due){state.tasks.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,category,due,done:false,started:false});save();render();showToast('Task added. One step at a time!')}
+  function completeTask(id){const task=state.tasks.find(t=>t.id===id);if(!task||task.done)return;task.done=true;if(task.category==='social'){state.relationships+=10;logActivity(`Completed social task: ${task.title} · +10 Relationship`, 'Today')}else{state.aura+=10;logActivity(`Completed educational task: ${task.title} · +10 Aura`, 'Today')}save();render();setBobberMood('excited');showToast(task.category==='social'?'+10 Relationship Points!':'+10 Aura Points!')}
+  function logActivity(text,date){state.activity.unshift({text,date})}
+  function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${name}`));document.querySelectorAll('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='tasks')render();if(name==='progress')render();window.scrollTo({top:0,behavior:'smooth'})}
+  document.querySelectorAll('.nav-link').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));$('avatar-button').addEventListener('click',()=>showView('settings'));
+  function openTaskModal(){$('task-modal').showModal();setTimeout(()=>$('task-title').focus(),50)}
+  ['add-task-top','add-task-page','empty-add'].forEach(id=>$(id).addEventListener('click',openTaskModal));
+  $('close-task-modal').addEventListener('click',()=>{$('task-modal').close();$('task-form').reset();});
+  $('task-form').addEventListener('submit',e=>{e.preventDefault();const title=$('task-title').value.trim();if(!title)return;addTask(title,$('task-category').value,$('task-due').value);$('task-form').reset();$('task-modal').close();});
+  document.body.addEventListener('click',e=>{const b=e.target.closest('[data-complete]');if(b)completeTask(b.dataset.complete)});
+  document.querySelectorAll('.filter-chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('.filter-chip').forEach(x=>x.classList.toggle('selected',x===b));render()}));
+  function formatTime(s){return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+  function tick(){seconds++;$('timer-display').textContent=formatTime(seconds);$('timer-subtitle').textContent='You are doing great. Keep going at your own pace.';if(seconds%25===0&&state.energy>0){state.energy=Math.max(0,state.energy-10);save();render();showToast('Energy −10. Remember to take care of yourself.');}if((state.energy<=20||seconds>=Number(state.breakMinutes)*60)&&!promptedThisSession){promptedThisSession=true;state.breakPending=true;save();renderBobber();$('break-modal').showModal();}}
+  $('timer-toggle').addEventListener('click',()=>{if(running){clearInterval(timer);running=false;$('timer-toggle').textContent='Resume studying';}else{running=true;promptedThisSession=state.breakUsed;timer=setInterval(tick,1000);$('timer-toggle').textContent='Pause session';state.tasks.forEach(t=>{if(!t.done&&t.category==='educational')t.started=true});save();render()}});
+  $('timer-reset').addEventListener('click',()=>{clearInterval(timer);running=false;seconds=0;promptedThisSession=false;state.breakUsed=false;state.breakPending=false;$('timer-display').textContent='00:00';$('timer-toggle').textContent='Start studying';$('timer-subtitle').textContent='A little focus goes a long way.';save();renderBobber()});
+  $('break-open').addEventListener('click',()=>$('break-modal').showModal());
+  $('decline-break').addEventListener('click',()=>{$('break-modal').close();state.breakPending=false;state.breakUsed=true;promptedThisSession=true;save();renderBobber();showToast('No worries. Your points stay the same.')});
+  $('accept-break').addEventListener('click',()=>{const custom=$('custom-break').value.trim();const choice=custom||document.querySelector('input[name="break-choice"]:checked').value;state.breakChoice=choice;state.breakPending=false;state.breakUsed=true;save();$('break-modal').close();$('break-summary').textContent=`You chose to: ${choice.toLowerCase()}. When you've finished, confirm your break to receive your Energy Points.`;$('confirm-modal').showModal();});
+  $('confirm-break').addEventListener('click',()=>{state.energy=Math.min(100,state.energy+10);logActivity(`Completed break: ${state.breakChoice} · +10 Energy`,'Today');save();$('confirm-modal').close();render();if(state.energy>20)setBobberMood('happy');showToast('Break completed! +10 Energy');});
+  $('settings-form').addEventListener('submit',e=>{e.preventDefault();const minutes=Number($('break-minutes').value);if(!Number.isInteger(minutes)||minutes<1||minutes>240){$('break-minutes').setCustomValidity('Enter a whole number between 1 and 240.');$('break-minutes').reportValidity();return}$('break-minutes').setCustomValidity('');state.name=$('user-name').value.trim();state.breakMinutes=minutes;save();render();$('settings-message').textContent='Your settings have been saved.';});
+  $('break-minutes').addEventListener('input',()=> $('break-minutes').setCustomValidity('')); 
+  $('reset-data').addEventListener('click',()=>{if(confirm('Reset all tasks, points and progress? This cannot be undone.')){localStorage.removeItem(KEY);state={...defaults};seconds=0;running=false;clearInterval(timer);$('timer-display').textContent='00:00';$('timer-toggle').textContent='Start studying';render();showToast('Your NevaMind space has been reset.')}});
+  // Show Bobber's introduction once on the first visit in this browser.
+  const ONBOARDING_KEY='nevamind-onboarding-seen-v1';
+  function closeOnboarding(){ $('onboarding-modal').close(); localStorage.setItem(ONBOARDING_KEY,'true'); }
+  $('close-onboarding').addEventListener('click',closeOnboarding);
+  $('start-nevamind').addEventListener('click',closeOnboarding);
+  updateStreak();render();
+  if(!localStorage.getItem(ONBOARDING_KEY)) $('onboarding-modal').showModal();
+})();

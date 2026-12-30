@@ -73,7 +73,7 @@
       <section class="view" id="view-progress">
         <div class="page-heading"><div><p class="eyebrow">YOUR JOURNEY</p><h2>My progress</h2><p>Progress is about balance, not perfection.</p></div></div>
         <div class="progress-grid">
-          <article class="progress-card"><span class="progress-symbol aura-symbol">✦</span><p>AURA POINTS</p><strong id="progress-aura">0</strong><small>Earned through educational tasks and study time.</small></article>
+          <article class="progress-card"><span class="progress-symbol aura-symbol">✦</span><p>AURA POINTS</p><strong id="progress-aura">0</strong><small>Earned by completing educational tasks.</small></article>
           <article class="progress-card"><span class="progress-symbol energy-symbol">☼</span><p>ENERGY</p><strong id="progress-energy">0</strong><small>Earned after completing and confirming a break.</small></article>
           <article class="progress-card"><span class="progress-symbol relationship-symbol">♡</span><p>RELATIONSHIP POINTS</p><strong id="progress-relationship">0</strong><small>Earned by completing social tasks.</small></article>
         </div>
@@ -90,11 +90,31 @@
     </main>
   </div>
 
-  <dialog class="modal" id="task-modal"><form method="dialog" id="task-form"><div class="modal-head"><div><p class="eyebrow">A SMALL STEP</p><h2>Add a task</h2></div><button class="close-button" id="close-task-modal" type="button" aria-label="Close">×</button></div><label for="task-title">What would you like to do?</label><input id="task-title" maxlength="70" placeholder="e.g. Finish multimedia project" required><label for="task-category">Choose a category</label><select id="task-category"><option value="educational">Educational</option><option value="social">Social</option></select><label for="task-due">When?</label><select id="task-due"><option value="Today">Today</option><option value="Tomorrow">Tomorrow</option><option value="This week">This week</option><option value="Whenever">Whenever</option></select><button class="primary-button modal-submit" type="submit">Add task</button></form></dialog>
+  <dialog class="modal" id="task-modal"><form method="dialog" id="task-form"><div class="modal-head"><div><p class="eyebrow">A SMALL STEP</p><h2>Add a task</h2></div><button class="close-button" id="close-task-modal" type="button" aria-label="Close">×</button></div><label for="task-title">What would you like to do?</label><input id="task-title" maxlength="70" placeholder="e.g. Finish multimedia project" required><label for="task-category">Choose a category</label><select id="task-category"><option value="educational">Educational</option><option value="social">Social</option></select><label for="task-due">Choose a date</label><input id="task-due" type="date"><button class="primary-button modal-submit" type="submit">Add task</button></form></dialog>
 
   <dialog class="modal break-modal" id="break-modal"><form method="dialog" id="break-form"><div class="modal-head"><div><p class="eyebrow">A MOMENT FOR YOU</p><h2>Need a break?</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div><p class="modal-copy">You've been focusing for a while. What sounds good?</p><div class="break-options"><label><input type="radio" name="break-choice" value="Take a short walk" checked><span>🚶</span><b>Take a short walk</b></label><label><input type="radio" name="break-choice" value="Listen to music"><span>♫</span><b>Listen to music</b></label><label><input type="radio" name="break-choice" value="Spend time outside"><span>☼</span><b>Spend time outside</b></label></div><label for="custom-break">Or choose your own</label><input id="custom-break" placeholder="Something that helps you recharge"><div class="modal-actions"><button class="quiet-button" id="decline-break" type="button">Not now</button><button class="primary-button" id="accept-break" type="button">I'll take a break</button></div></form></dialog>
 
   <dialog class="modal confirm-modal" id="confirm-modal"><form method="dialog" id="confirm-form"><div class="modal-head"><div><p class="eyebrow">WELCOME BACK</p><h2>How was your break?</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div><p class="modal-copy" id="break-summary">You took a moment for yourself.</p><p class="reward-line">Complete your break to earn <strong>+10 Energy</strong>.</p><button class="primary-button modal-submit" id="confirm-break" type="button">I completed my break</button></form></dialog>
+
+  <dialog class="modal onboarding-modal" id="onboarding-modal" aria-labelledby="onboarding-title">
+    <div class="onboarding-content">
+      <div class="modal-head">
+        <div><p class="eyebrow">WELCOME TO NEVAMIND</p><h2 id="onboarding-title">Hi! I'm Bobber.</h2></div>
+        <button class="close-button" id="close-onboarding" type="button" aria-label="Close introduction">×</button>
+      </div>
+      <div class="onboarding-bobber" aria-hidden="true">✦</div>
+      <p class="modal-copy">I'm here to help you find a healthy balance between studying, taking care of yourself and staying connected with others. Here's how your dashboard works:</p>
+      <ul class="onboarding-list">
+        <li><strong>Aura</strong><span>Earn +10 Aura when you complete an Educational Task.</span></li>
+        <li><strong>Energy</strong><span>Your Energy decreases during a study session. Take and confirm a break to earn +10 Energy.</span></li>
+        <li><strong>Relationship Points</strong><span>Earn +10 when you complete a Social Task.</span></li>
+        <li><strong>Educational &amp; Social Tasks</strong><span>Add tasks, choose their category and select a date from the calendar.</span></li>
+        <li><strong>Study Timer</strong><span>Start the timer when you begin studying. I'll gently suggest a break when it's time.</span></li>
+        <li><strong>Me, Bobber</strong><span>I'll share reminders and encouragement as you work towards a more balanced routine.</span></li>
+      </ul>
+      <button class="primary-button modal-submit" id="start-nevamind" type="button">Let's get started</button>
+    </div>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body></html>

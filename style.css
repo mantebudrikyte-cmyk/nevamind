@@ -20,3 +20,12 @@
 @keyframes bobber-blink{0%,45%,48%,100%{transform:scaleY(1)}46.5%{transform:scaleY(.12)}}
 @keyframes bobber-celebrate{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-10px) scale(1.04)}65%{transform:translateY(1px) scale(.99)}}
 @media(prefers-reduced-motion:reduce){.bobber-face,.bobber-eyes{animation:none!important;}}
+/* First-time Bobber introduction */
+.onboarding-modal{max-width:510px;max-height:min(88vh,760px);overflow-y:auto}
+.onboarding-bobber{width:54px;height:54px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:#e5eee2;color:#365f4e;font-size:27px}
+.onboarding-list{list-style:none;padding:0;margin:13px 0 5px;display:grid;gap:9px}
+.onboarding-list li{display:grid;gap:3px;padding:10px 12px;background:#f7f8f2;border-radius:9px}
+.onboarding-list strong{font-size:10px;color:#365f4e}
+.onboarding-list span{font-size:10px;line-height:1.45;color:#778177}
+#task-due{color-scheme:light}
+@media(max-width:600px){.onboarding-modal{padding:19px}.onboarding-list{gap:7px}.onboarding-list li{padding:9px 10px}}

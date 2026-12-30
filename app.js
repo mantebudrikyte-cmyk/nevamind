@@ -10,7 +10,14 @@
   function dateLabel(){return new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long'}).format(new Date()).toUpperCase()}
   function greeting(){const h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening'}
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-  function taskMarkup(task){const done=task.done;const social=task.category==='social';return `<article class="task-card ${done?'completed':''}"><span class="task-icon ${social?'social':''} ${done?'done':''}">${done?'✓':social?'♡':'▧'}</span><div class="task-copy"><strong>${escapeHtml(task.title)}</strong><div class="task-meta">${social?'SOCIAL':'EDUCATIONAL'} · ${escapeHtml(task.due||'Whenever')}</div></div>${done?'<span class="task-status done">Completed</span>':`<div class="task-actions"><button class="complete-button" data-complete="${task.id}">Complete</button><span class="task-status">${task.started?'In progress':'Planned'}</span></div>`}</article>`}
+  function formatTaskDate(value){
+    if(!value)return 'No date selected';
+    // Keep older saved labels such as "Today" or "Tomorrow" readable.
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return value;
+    const [year,month,day]=value.split('-').map(Number);
+    return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'}).format(new Date(year,month-1,day));
+  }
+  function taskMarkup(task){const done=task.done;const social=task.category==='social';return `<article class="task-card ${done?'completed':''}"><span class="task-icon ${social?'social':''} ${done?'done':''}">${done?'✓':social?'♡':'▧'}</span><div class="task-copy"><strong>${escapeHtml(task.title)}</strong><div class="task-meta">${social?'SOCIAL':'EDUCATIONAL'} · ${escapeHtml(formatTaskDate(task.due))}</div></div>${done?'<span class="task-status done">Completed</span>':`<div class="task-actions"><button class="complete-button" data-complete="${task.id}">Complete</button><span class="task-status">${task.started?'In progress':'Planned'}</span></div>`}</article>`}
   function render(){ $('today-label').textContent=dateLabel();$('greeting').textContent=`${greeting()}${state.name?' '+escapeHtml(state.name):''}!`;$('avatar-button').textContent=state.name?state.name[0].toUpperCase():'N';$('aura-value').textContent=state.aura;$('energy-value').textContent=state.energy;$('relationship-value').textContent=state.relationships;
     const pending=state.tasks.filter(t=>!t.done);$('dashboard-task-list').innerHTML=pending.slice(0,5).map(taskMarkup).join('');$('dashboard-empty').classList.toggle('hidden',pending.length>0);$('dashboard-task-list').classList.toggle('hidden',pending.length===0);
     $('all-task-list').innerHTML=filteredTasks().map(taskMarkup).join('');$('tasks-empty').classList.toggle('hidden',filteredTasks().length>0);
@@ -21,7 +28,7 @@
   function setBobberMood(mood){const face=$('bobber-face');if(!face)return;face.classList.remove('mood-neutral','mood-happy','mood-sad','mood-excited');face.classList.add(`mood-${mood}`);}
   function renderBobber(){const count=state.tasks.filter(t=>t.done).length;if(state.breakPending){setBobberMood('sad');$('bobber-title').innerHTML='A little time<br>for yourself?';$('bobber-message').textContent='You have been studying for a while. A short break can help you recharge.'}else if(state.energy<=20){setBobberMood('sad');$('bobber-title').innerHTML='Your energy is<br>running low!';$('bobber-message').textContent='You have been studying for a while. A short break can help you recharge.'}else if(count>0){setBobberMood('happy');$('bobber-title').innerHTML='Look at you<br>making progress!';$('bobber-message').textContent='Every little step counts. Keep finding a balance that feels right for you.'}else{setBobberMood('neutral');$('bobber-title').innerHTML='You have been<br>working hard!';$('bobber-message').textContent='A short break can help you recharge. How about stepping outside or listening to a favourite song?'}}
   function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
-  function addTask(title,category,due){state.tasks.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,category,due,done:false,started:false});save();render();showToast('Task added. One step at a time!')}
+  function addTask(title,category,due){state.tasks.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,category,due:due||'',done:false,started:false});save();render();showToast('Task added. One step at a time!')}
   function completeTask(id){const task=state.tasks.find(t=>t.id===id);if(!task||task.done)return;task.done=true;if(task.category==='social'){state.relationships+=10;logActivity(`Completed social task: ${task.title} · +10 Relationship`, 'Today')}else{state.aura+=10;logActivity(`Completed educational task: ${task.title} · +10 Aura`, 'Today')}save();render();setBobberMood('excited');showToast(task.category==='social'?'+10 Relationship Points!':'+10 Aura Points!')}
   function logActivity(text,date){state.activity.unshift({text,date})}
   function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${name}`));document.querySelectorAll('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='tasks')render();if(name==='progress')render();window.scrollTo({top:0,behavior:'smooth'})}
@@ -43,5 +50,13 @@
   $('settings-form').addEventListener('submit',e=>{e.preventDefault();const minutes=Number($('break-minutes').value);if(!Number.isInteger(minutes)||minutes<1||minutes>240){$('break-minutes').setCustomValidity('Enter a whole number between 1 and 240.');$('break-minutes').reportValidity();return}$('break-minutes').setCustomValidity('');state.name=$('user-name').value.trim();state.breakMinutes=minutes;save();render();$('settings-message').textContent='Your settings have been saved.';});
   $('break-minutes').addEventListener('input',()=> $('break-minutes').setCustomValidity('')); 
   $('reset-data').addEventListener('click',()=>{if(confirm('Reset all tasks, points and progress? This cannot be undone.')){localStorage.removeItem(KEY);state={...defaults};seconds=0;running=false;clearInterval(timer);$('timer-display').textContent='00:00';$('timer-toggle').textContent='Start studying';render();showToast('Your NevaMind space has been reset.')}});
+  // First-visit introduction: shown once per browser, until site data is reset.
+  const ONBOARDING_KEY='nevamind-onboarding-seen-v1';
+  function closeOnboarding(){ $('onboarding-modal').close(); localStorage.setItem(ONBOARDING_KEY,'true'); }
+  $('close-onboarding').addEventListener('click',closeOnboarding);
+  $('start-nevamind').addEventListener('click',closeOnboarding);
   updateStreak();render();
+  if(!localStorage.getItem(ONBOARDING_KEY)){
+    $('onboarding-modal').showModal();
+  }
 })();
